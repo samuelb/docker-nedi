@@ -11,6 +11,9 @@ on:
     - cron: '37 4 * * *'
   workflow_dispatch:
 
+# Each job asks for the permissions it needs.
+permissions: {}
+
 jobs:
   images:
     name: find images
