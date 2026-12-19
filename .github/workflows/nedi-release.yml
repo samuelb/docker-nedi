@@ -7,6 +7,9 @@ on:
     - cron: '41 4 * * 1'
   workflow_dispatch:
 
+# Each job asks for the permissions it needs.
+permissions: {}
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -17,7 +20,9 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Check nedi.ch for a new release
         run: |
